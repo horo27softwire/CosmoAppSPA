@@ -8,15 +8,31 @@ import React from "react"
 
 import {Clicker, Task, TreeClicker} from './components/NASA.jsx'
 import {CounterProvider} from "./context/CounterContext.jsx";
+import {BrowserRouter as Router, Routes, Route, Link} from 'react-router-dom'
 
 function App() {
   // const [count, setCount] = useState(0)
 
     return (
         <CounterProvider>
-            <Task msg="Counter Value"></Task>
-            <Clicker id = '3'></Clicker>
-            <TreeClicker msg="Counter Value"></TreeClicker>
+            <Router>
+                <h1>Counter game, choose your counter</h1>
+                <Routes>
+                    <Route path="/counter1" element=<Clicker/>/>
+
+                    <Route path="/counter2" element=<TreeClicker/>/>
+
+                    <Route path="*" element=
+                        {
+                            <div>
+                                <div>Sorry that page doesnt exist</div>
+                                <Link to="/counter1">Go to the first counter<br/></Link>
+                                <Link to="/counter2">Go to the second counter</Link>
+                            </div>
+                        }
+                    />
+                </Routes>
+            </Router>
         </CounterProvider>
   )
 }
