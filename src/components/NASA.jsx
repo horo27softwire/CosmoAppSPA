@@ -1,26 +1,43 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useContext } from 'react';
+import {CounterContext} from "../context/CounterContext.jsx";
 
 export function Task (props){
     return <div>
-        <title> {props.title_}</title>
-        <p>{props.para}</p>
+        <p>{props.msg}</p>
     </div>
 }
 
-export function Clicker ({id}){
-    const [count, setCount] = useState(Number(localStorage.getItem('count') || 0));
-
-    function handleClick() {
-        setCount(count + 1);
-    }
-
-    useEffect(() => {
-        localStorage.setItem('count', count);
-    }, [count]);
+export function Clicker (){
+    const { increment, decrement, count } = useContext(CounterContext);
 
     return (
-        <button onClick={handleClick}>
+        <button onClick={increment}>
             You pressed me {count} times
         </button>
+    );
+}
+
+export function TreeClicker (props){
+
+    const buttonStyle = {
+        backgroundColor: '#007BFF',
+        color: 'white',
+        borderRadius: '8px',
+        padding: '10px 20px',
+        border: 'none',
+        cursor: 'pointer',
+    };
+
+    const { increment, decrement, count } = useContext(CounterContext);
+
+    return (
+        <div>
+            <button onClick={increment} style={buttonStyle}>CLICK ME !!!!</button>
+
+            <div>
+                <p>{count}</p>
+                <p>{props.msg}</p>
+            </div>
+        </div>
     );
 }
