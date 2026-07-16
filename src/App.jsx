@@ -9,6 +9,7 @@ import React from "react"
 import {Clicker} from './components/Clicker.jsx'
 import {TreeClicker} from "./components/TreeClicker.jsx";
 import {CounterProvider} from "./context/CounterContext.jsx";
+import {CosmoForm} from "./components/CosmoForm.jsx";
 import {BrowserRouter as Router, Routes, Route, Link} from 'react-router-dom'
 
 function App() {
@@ -21,6 +22,8 @@ function App() {
                     <Route path="/counter1" element={<Clicker/>}/>
 
                     <Route path="/counter2" element=<TreeClicker/>/>
+
+                    <Route path="/query" element=<CosmoForm/>/>
 
                     <Route path="*" element=
                         {
